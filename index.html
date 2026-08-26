@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Công ty CP Phần mềm Hùng Cường</title>
+<meta name="description" content="Công ty CP Phần mềm Hùng Cường — phát triển phần mềm quản lý và tư vấn hệ thống công nghệ thông tin cho doanh nghiệp. Mã số doanh nghiệp 3002103221, Hà Tĩnh, Việt Nam.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<style>
+:root{
+  --ground:#FBFCFB;
+  --surface:#F0F4F2;
+  --sunken:#E4EBE8;
+  --line:#D5DFDB;
+  --ink:#12211F;
+  --ink-soft:#3C4B48;
+  --muted:#66756F;
+  --accent:#0F6F63;
+  --accent-deep:#0A4F47;
+  --accent-wash:#DCEAE6;
+  --brass:#9A7220;
+  --shadow:rgba(18,33,31,.07);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ground:#0B1514;
+    --surface:#12201E;
+    --sunken:#182A27;
+    --line:#243B37;
+    --ink:#E6EDEA;
+    --ink-soft:#B9C7C2;
+    --muted:#849790;
+    --accent:#5CBFAE;
+    --accent-deep:#8ED9CA;
+    --accent-wash:#16302C;
+    --brass:#D5A94F;
+    --shadow:rgba(0,0,0,.4);
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#0B1514;
+  --surface:#12201E;
+  --sunken:#182A27;
+  --line:#243B37;
+  --ink:#E6EDEA;
+  --ink-soft:#B9C7C2;
+  --muted:#849790;
+  --accent:#5CBFAE;
+  --accent-deep:#8ED9CA;
+  --accent-wash:#16302C;
+  --brass:#D5A94F;
+  --shadow:rgba(0,0,0,.4);
+}
+
+*{box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%;}
+body{
+  margin:0;
+  background:var(--ground);
+  color:var(--ink);
+  font-family:"Be Vietnam Pro","Segoe UI",system-ui,-apple-system,sans-serif;
+  font-weight:400;
+  font-size:16.5px;
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1080px;margin:0 auto;padding:0 28px;}
+
+/* ---------- header ---------- */
+.top{
+  border-bottom:1px solid var(--line);
+  background:var(--ground);
+  position:sticky;top:0;z-index:20;
+}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:70px;}
+.mark{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit;}
+.mark .glyph{
+  width:34px;height:34px;flex:none;border-radius:3px;
+  background:var(--accent);color:var(--ground);
+  display:grid;place-items:center;
+  font-family:"Source Serif 4",Georgia,serif;font-weight:600;font-size:15px;letter-spacing:.02em;
+}
+.mark .txt{font-weight:600;font-size:14.5px;letter-spacing:.055em;text-transform:uppercase;}
+.tools{display:flex;align-items:center;gap:8px;}
+.lang{
+  font-family:"IBM Plex Mono",ui-monospace,monospace;
+  font-size:11.5px;letter-spacing:.09em;
+  border:1px solid var(--line);background:transparent;color:var(--muted);
+  padding:6px 11px;border-radius:2px;cursor:pointer;
+  transition:color .15s,border-color .15s;
+}
+.lang[aria-pressed="true"]{color:var(--accent);border-color:var(--accent);}
+.lang:hover{color:var(--ink);}
+.lang:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+
+/* ---------- hero ---------- */
+.hero{padding:76px 0 58px;border-bottom:1px solid var(--line);}
+.eyebrow{
+  font-family:"IBM Plex Mono",ui-monospace,monospace;
+  font-size:11.5px;letter-spacing:.15em;text-transform:uppercase;
+  color:var(--brass);margin:0 0 22px;
+}
+h1{
+  font-family:"Source Serif 4",Georgia,"Times New Roman",serif;
+  font-weight:600;
+  font-size:clamp(2rem,5.2vw,3.15rem);
+  line-height:1.12;
+  letter-spacing:-.015em;
+  text-wrap:balance;
+  margin:0 0 20px;
+  max-width:16ch;
+}
+.lede{font-size:1.13rem;line-height:1.6;color:var(--ink-soft);max-width:58ch;margin:0 0 14px;font-weight:300;}
+.sub{color:var(--muted);max-width:62ch;margin:0;font-size:.97rem;}
+
+/* ---------- sections ---------- */
+section{padding:62px 0;border-bottom:1px solid var(--line);}
+.sechead{display:flex;align-items:baseline;gap:16px;margin:0 0 34px;flex-wrap:wrap;}
+.sechead h2{
+  font-family:"Source Serif 4",Georgia,serif;
+  font-weight:600;font-size:1.55rem;letter-spacing:-.01em;margin:0;
+}
+.sechead .note{font-size:.88rem;color:var(--muted);}
+
+/* business lines */
+.lines{display:grid;gap:0;border-top:1px solid var(--line);}
+.line{
+  display:grid;grid-template-columns:78px 1fr;gap:20px;
+  padding:17px 4px;border-bottom:1px solid var(--line);
+  align-items:baseline;
+}
+.line code{
+  font-family:"IBM Plex Mono",ui-monospace,monospace;
+  font-size:.9rem;font-weight:500;color:var(--accent);
+  font-variant-numeric:tabular-nums;letter-spacing:.02em;
+}
+.line span{color:var(--ink-soft);}
+
+/* record card */
+.record{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:4px;
+  padding:6px 26px;
+  box-shadow:0 1px 2px var(--shadow);
+}
+.row{
+  display:grid;grid-template-columns:220px 1fr;gap:14px 26px;
+  padding:15px 0;border-bottom:1px solid var(--line);
+  align-items:baseline;
+}
+.row:last-child{border-bottom:none;}
+.row dt{
+  font-family:"IBM Plex Mono",ui-monospace,monospace;
+  font-size:11.5px;letter-spacing:.11em;text-transform:uppercase;
+  color:var(--muted);margin:0;
+}
+.row dd{margin:0;color:var(--ink);font-variant-numeric:tabular-nums;}
+.row dd a{color:var(--accent);text-decoration:none;border-bottom:1px solid var(--accent-wash);}
+.row dd a:hover{border-bottom-color:var(--accent);}
+.row dd a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+.row dd strong{font-weight:600;}
+.row.former dd{color:var(--muted);}
+.fnote{
+  margin:16px 0 0;
+  padding-left:16px;
+  border-left:2px solid var(--brass);
+  font-size:.9rem;line-height:1.6;
+  color:var(--muted);max-width:70ch;
+}
+
+/* capability prose */
+.prose{max-width:64ch;color:var(--ink-soft);}
+.prose p{margin:0 0 15px;}
+.prose p:last-child{margin-bottom:0;}
+
+/* contact */
+.contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:26px;}
+.cbox{border-left:2px solid var(--brass);padding-left:18px;}
+.cbox .lbl{
+  font-family:"IBM Plex Mono",ui-monospace,monospace;
+  font-size:11.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);
+  display:block;margin-bottom:7px;
+}
+.cbox .val{font-size:1.04rem;color:var(--ink);}
+.cbox .val a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line);}
+.cbox .val a:hover{border-bottom-color:var(--accent);color:var(--accent);}
+.cbox .val a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+
+footer{padding:34px 0 46px;color:var(--muted);font-size:.87rem;}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;}
+
+@media (max-width:720px){
+  .hero{padding:52px 0 42px;}
+  section{padding:46px 0;}
+  .row{grid-template-columns:1fr;gap:5px;padding:13px 0;}
+  .line{grid-template-columns:64px 1fr;gap:14px;}
+  .record{padding:4px 18px;}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none !important;animation:none !important;}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="#">
+      <span class="glyph">HC</span>
+      <span class="txt">Phần mềm Hùng Cường</span>
+    </a>
+    <div class="tools">
+      <button class="lang" id="btn-vi" aria-pressed="true" type="button">VI</button>
+      <button class="lang" id="btn-en" aria-pressed="false" type="button">EN</button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<div class="hero">
+  <div class="wrap">
+    <p class="eyebrow" data-vi="Hà Tĩnh · Việt Nam · Thành lập 2018" data-en="Hà Tĩnh · Viet Nam · Established 2018">Hà Tĩnh · Việt Nam · Thành lập 2018</p>
+    <h1>CÔNG TY CP PHẦN MỀM HÙNG CƯỜNG</h1>
+    <p class="lede"
+       data-vi="Xây dựng phần mềm quản lý quy trình nghiệp vụ, tư vấn hệ thống công nghệ thông tin và cung cấp thiết bị cho doanh nghiệp."
+       data-en="We build business process management software, provide IT systems consulting, and supply technology equipment for enterprises.">Xây dựng phần mềm quản lý quy trình nghiệp vụ, tư vấn hệ thống công nghệ thông tin và cung cấp thiết bị cho doanh nghiệp.</p>
+    <p class="sub"
+       data-vi="Doanh nghiệp đăng ký tại Việt Nam, mã số doanh nghiệp 3002103221."
+       data-en="A company registered in Viet Nam under enterprise registration number 3002103221.">Doanh nghiệp đăng ký tại Việt Nam, mã số doanh nghiệp 3002103221.</p>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <div class="sechead">
+      <h2 data-vi="Lĩnh vực hoạt động" data-en="Registered activities">Lĩnh vực hoạt động</h2>
+      <span class="note"
+            data-vi="Theo Hệ thống ngành kinh tế Việt Nam"
+            data-en="Vietnam Standard Industrial Classification codes">Theo Hệ thống ngành kinh tế Việt Nam</span>
+    </div>
+    <div class="lines">
+      <div class="line"><code>6219</code><span data-vi="Lập trình máy tính" data-en="Computer programming">Lập trình máy tính</span></div>
+      <div class="line"><code>6220</code><span data-vi="Tư vấn máy tính và quản lý cơ sở hạ tầng máy tính" data-en="Computer consultancy and computer facilities management">Tư vấn máy tính và quản lý cơ sở hạ tầng máy tính</span></div>
+      <div class="line"><code>6290</code><span data-vi="Hoạt động dịch vụ máy tính và công nghệ thông tin khác" data-en="Other information technology and computer service activities">Hoạt động dịch vụ máy tính và công nghệ thông tin khác</span></div>
+      <div class="line"><code>6390</code><span data-vi="Dịch vụ thông tin khác" data-en="Other information service activities">Dịch vụ thông tin khác</span></div>
+      <div class="line"><code>4740</code><span data-vi="Bán lẻ thiết bị công nghệ thông tin và truyền thông" data-en="Retail sale of information and communication equipment">Bán lẻ thiết bị công nghệ thông tin và truyền thông</span></div>
+      <div class="line"><code>4690</code><span data-vi="Bán buôn tổng hợp" data-en="Non-specialised wholesale trade">Bán buôn tổng hợp</span></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sechead">
+      <h2 data-vi="Năng lực" data-en="What we do">Năng lực</h2>
+    </div>
+    <div class="prose">
+      <p data-vi="Chúng tôi phát triển phần mềm quản lý theo yêu cầu riêng của từng doanh nghiệp: quản lý quy trình nghiệp vụ và luồng phê duyệt, quản lý hồ sơ và tài liệu, sinh và lưu trữ văn bản, phân quyền theo vai trò và đơn vị."
+         data-en="We develop management software tailored to each organisation: business process and approval workflows, records and document management, document generation and archiving, and role-based access control.">Chúng tôi phát triển phần mềm quản lý theo yêu cầu riêng của từng doanh nghiệp: quản lý quy trình nghiệp vụ và luồng phê duyệt, quản lý hồ sơ và tài liệu, sinh và lưu trữ văn bản, phân quyền theo vai trò và đơn vị.</p>
+      <p data-vi="Hệ thống được thiết kế theo hướng cấu hình: quy trình, biểu mẫu và phân quyền khai báo bằng dữ liệu, nên mở rộng thêm nghiệp vụ mới không đòi hỏi viết lại phần mềm."
+         data-en="Our systems are configuration-driven: workflows, forms and permissions are defined as data, so adding a new business process does not require rewriting the software.">Hệ thống được thiết kế theo hướng cấu hình: quy trình, biểu mẫu và phân quyền khai báo bằng dữ liệu, nên mở rộng thêm nghiệp vụ mới không đòi hỏi viết lại phần mềm.</p>
+      <p data-vi="Bên cạnh phát triển phần mềm, công ty tư vấn hạ tầng công nghệ thông tin và cung cấp thiết bị phục vụ triển khai."
+         data-en="Alongside software development, we advise on IT infrastructure and supply the equipment needed for deployment.">Bên cạnh phát triển phần mềm, công ty tư vấn hạ tầng công nghệ thông tin và cung cấp thiết bị phục vụ triển khai.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sechead">
+      <h2 data-vi="Thông tin pháp nhân" data-en="Company registration">Thông tin pháp nhân</h2>
+    </div>
+    <dl class="record">
+      <div class="row">
+        <dt data-vi="Tên doanh nghiệp" data-en="Legal name">Tên doanh nghiệp</dt>
+        <dd><strong>CÔNG TY CP PHẦN MỀM HÙNG CƯỜNG</strong></dd>
+      </div>
+      <div class="row">
+        <dt data-vi="Mã số doanh nghiệp" data-en="Registration number">Mã số doanh nghiệp</dt>
+        <dd>3002103221</dd>
+      </div>
+      <div class="row">
+        <dt data-vi="Ngày đăng ký lần đầu" data-en="Date of incorporation">Ngày đăng ký lần đầu</dt>
+        <dd data-vi="22/02/2018" data-en="22 February 2018">22/02/2018</dd>
+      </div>
+      <div class="row">
+        <dt data-vi="Loại hình" data-en="Legal form">Loại hình</dt>
+        <dd data-vi="Công ty cổ phần" data-en="Joint stock company">Công ty cổ phần</dd>
+      </div>
+      <div class="row">
+        <dt data-vi="Địa chỉ trụ sở chính" data-en="Registered address">Địa chỉ trụ sở chính</dt>
+        <dd data-vi="Số 26, ngõ 32 Nguyễn Tuấn Thiện, Phường Thành Sen, Tỉnh Hà Tĩnh, Việt Nam" data-en="So 26, ngo 32 Nguyen Tuan Thien, Thanh Sen Ward, Ha Tinh Province, Viet Nam">Số 26, ngõ 32 Nguyễn Tuấn Thiện, Phường Thành Sen, Tỉnh Hà Tĩnh, Việt Nam</dd>
+      </div>
+      <div class="row former">
+        <dt data-vi="Địa chỉ trước sắp xếp hành chính" data-en="Former address">Địa chỉ trước sắp xếp hành chính</dt>
+        <dd data-vi="Số 26, ngõ 32 Nguyễn Tuấn Thiện, Phường Trần Phú, Thành phố Hà Tĩnh, Tỉnh Hà Tĩnh" data-en="So 26, ngo 32 Nguyen Tuan Thien, Tran Phu Ward, Ha Tinh City, Ha Tinh Province">Số 26, ngõ 32 Nguyễn Tuấn Thiện, Phường Trần Phú, Thành phố Hà Tĩnh, Tỉnh Hà Tĩnh</dd>
+      </div>
+      <div class="row">
+        <dt data-vi="Người đại diện theo pháp luật" data-en="Legal representative">Người đại diện theo pháp luật</dt>
+        <dd data-vi="Ông Trần Xuân Dũng — Giám đốc" data-en="Mr. Trần Xuân Dũng — Director">Ông Trần Xuân Dũng — Giám đốc</dd>
+      </div>
+      <div class="row">
+        <dt data-vi="Điện thoại" data-en="Telephone">Điện thoại</dt>
+        <dd><a href="tel:+84977471777">+84 977 471 777</a></dd>
+      </div>
+      <div class="row">
+        <dt data-vi="Thư điện tử" data-en="Email">Thư điện tử</dt>
+        <dd><a href="mailto:info@hungcuonghcc.vn">info@hungcuonghcc.vn</a></dd>
+      </div>
+      <div class="row">
+        <dt data-vi="Tên miền" data-en="Website">Tên miền</dt>
+        <dd>hungcuonghcc.vn</dd>
+      </div>
+    </dl>
+    <p class="fnote"
+       data-vi="Trụ sở công ty không thay đổi vị trí. Tên đơn vị hành chính được cập nhật theo chủ trương sắp xếp đơn vị hành chính năm 2025: Phường Trần Phú thuộc Thành phố Hà Tĩnh nay là Phường Thành Sen trực thuộc Tỉnh Hà Tĩnh. Giấy chứng nhận đăng ký doanh nghiệp cấp năm 2020 vẫn ghi theo tên gọi cũ."
+       data-en="The registered office has not moved. The administrative unit was renamed under Viet Nam's 2025 reorganisation of local government: Tran Phu Ward of Ha Tinh City is now Thanh Sen Ward under Ha Tinh Province directly. The enterprise registration certificate issued in 2020 still shows the former designation.">Trụ sở công ty không thay đổi vị trí. Tên đơn vị hành chính được cập nhật theo chủ trương sắp xếp đơn vị hành chính năm 2025: Phường Trần Phú thuộc Thành phố Hà Tĩnh nay là Phường Thành Sen trực thuộc Tỉnh Hà Tĩnh. Giấy chứng nhận đăng ký doanh nghiệp cấp năm 2020 vẫn ghi theo tên gọi cũ.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sechead">
+      <h2 data-vi="Liên hệ" data-en="Contact">Liên hệ</h2>
+    </div>
+    <div class="contact">
+      <div class="cbox">
+        <span class="lbl" data-vi="Điện thoại" data-en="Telephone">Điện thoại</span>
+        <span class="val"><a href="tel:+84977471777">0977 471 777</a></span>
+      </div>
+      <div class="cbox">
+        <span class="lbl" data-vi="Thư điện tử" data-en="Email">Thư điện tử</span>
+        <span class="val"><a href="mailto:info@hungcuonghcc.vn">info@hungcuonghcc.vn</a></span>
+      </div>
+      <div class="cbox">
+        <span class="lbl" data-vi="Địa chỉ" data-en="Address">Địa chỉ</span>
+        <span class="val" data-vi="Số 26, ngõ 32 Nguyễn Tuấn Thiện, Phường Thành Sen, Tỉnh Hà Tĩnh" data-en="So 26, ngo 32 Nguyen Tuan Thien, Thanh Sen Ward, Ha Tinh Province">Số 26, ngõ 32 Nguyễn Tuấn Thiện, Phường Thành Sen, Tỉnh Hà Tĩnh</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Công ty CP Phần mềm Hùng Cường</span>
+    <span data-vi="Mã số doanh nghiệp 3002103221" data-en="Enterprise registration number 3002103221">Mã số doanh nghiệp 3002103221</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var nodes = document.querySelectorAll("[data-vi]");
+  var bvi = document.getElementById("btn-vi");
+  var ben = document.getElementById("btn-en");
+
+  function apply(lang){
+    for (var i = 0; i < nodes.length; i++){
+      var t = nodes[i].getAttribute("data-" + lang);
+      if (t) nodes[i].textContent = t;
+    }
+    document.documentElement.lang = (lang === "vi") ? "vi" : "en";
+    bvi.setAttribute("aria-pressed", lang === "vi" ? "true" : "false");
+    ben.setAttribute("aria-pressed", lang === "en" ? "true" : "false");
+    try { localStorage.setItem("hc-lang", lang); } catch (e) {}
+  }
+
+  bvi.addEventListener("click", function(){ apply("vi"); });
+  ben.addEventListener("click", function(){ apply("en"); });
+
+  var saved = null;
+  try { saved = localStorage.getItem("hc-lang"); } catch (e) {}
+  if (saved === "en") apply("en");
+})();
+</script>
+
+</body>
+</html>
